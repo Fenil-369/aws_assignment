@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AWS Assignment</title>
+</head>
+<body>
+    <h1>Frontend (Node/Express)</h1>
+    <div id="result">Loading data from backend...</div>
+
+    <script>
+        // CHANGE THIS URL TO YOUR EC2 IP LATER
+        const BACKEND_URL = "http://YOUR_BACKEND_IP:5000"; 
+        
+        fetch(BACKEND_URL)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerText = data.message;
+            })
+            .catch(err => {
+                document.getElementById('result').innerText = "Error connecting to backend";
+                console.error(err);
+            });
+    </script>
+</body>
+</html>
